@@ -1,0 +1,109 @@
+# BEGIN SEO security header (CS-2026-10-23-01)
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always unset X-Powered-By
+Header unset X-Powered-By
+</IfModule>
+# END SEO security header
+
+# BEGIN SEO browser caching (CS-2026-11-10-01)
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType video/mp4 "access plus 6 months"
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/jpeg "access plus 6 months"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType image/svg+xml "access plus 6 months"
+ExpiresByType image/x-icon "access plus 6 months"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+# END SEO browser caching
+
+# BEGIN SEO redirects (CS-2026-10-23-01)
+RedirectMatch 301 ^/how-long-does-ppf-last/?$ https://auto-r-tist.com/how-long-does-ppf-last-2/
+# CS-2026-11-09-02: new theme launch (renamed pages, retired pages, old keyword addresses)
+RedirectMatch 301 ^/paint-protection-film/?$ https://auto-r-tist.com/best-ppf-in-hyderabad/
+RedirectMatch 301 ^/ceramic-coating/?$ https://auto-r-tist.com/best-ceramic-coating-in-hyderabad/
+RedirectMatch 301 ^/portfolio/?$ https://auto-r-tist.com/gallery/
+RedirectMatch 301 ^/about/?$ https://auto-r-tist.com/about-auto-r-tist-hyderabad/
+RedirectMatch 301 ^/contact/?$ https://auto-r-tist.com/contact-auto-r-tist/
+RedirectMatch 301 ^/paint-correction/?$ https://auto-r-tist.com/best-exterior-and-interior-car-detailing-in-hyderabad/
+RedirectMatch 301 ^/process/?$ https://auto-r-tist.com/services/
+RedirectMatch 301 ^/clients/?$ https://auto-r-tist.com/gallery/
+RedirectMatch 301 ^/brands-we-deal/?$ https://auto-r-tist.com/about-auto-r-tist-hyderabad/
+RedirectMatch 301 ^/best-car-detailing-studio-hyderabad/?$ https://auto-r-tist.com/
+RedirectMatch 301 ^/best-car-detailing-studio-in-hyderabad-2/?$ https://auto-r-tist.com/
+RedirectMatch 301 ^/best-ceramic-studio-in-hyderabad/?$ https://auto-r-tist.com/best-ceramic-coating-in-hyderabad/
+RedirectMatch 301 ^/nano-coating-in-hyderabad/?$ https://auto-r-tist.com/best-nano-coating-in-hyderabad/
+# END SEO redirects
+
+# BEGIN LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteRule litespeed/debug/.*\.log$ - [F,L]
+RewriteRule (^|/)\.litespeed_conf\. - [F,L]
+</IfModule>
+<IfModule LiteSpeed>
+CacheLookup on
+RewriteRule .* - [E=Cache-Control:no-autoflush]
+
+### marker ASYNC start ###
+RewriteCond %{REQUEST_URI} /wp-admin/admin-ajax\.php
+RewriteCond %{QUERY_STRING} action=async_litespeed
+RewriteRule .* - [E=noabort:1]
+### marker ASYNC end ###
+
+### marker REST AUTH start ###
+RewriteCond %{HTTP:Authorization} !^$
+RewriteCond %{REQUEST_URI} /wp\-json(?:/|$) [OR]
+RewriteCond %{QUERY_STRING} (^|&)rest_route=
+RewriteRule .* - [E=Cache-Control:no-cache]
+### marker REST AUTH end ###
+
+### marker POSTPASS start ###
+RewriteCond %{HTTP_COOKIE} (^|;\s*)wp-postpass_540da5a431e509b5677f09174597f03d=
+RewriteRule .* - [E=Cache-Control:no-cache]
+### marker POSTPASS end ###
+
+### marker DROPQS start ###
+CacheKeyModify -qs:fbclid
+CacheKeyModify -qs:gclid
+CacheKeyModify -qs:utm*
+CacheKeyModify -qs:_ga
+### marker DROPQS end ###
+
+</IfModule>
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END LSCACHE
+# BEGIN NON_LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END NON_LSCACHE
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+# BEGIN LiteSpeed
+# The directives (lines) between "BEGIN LiteSpeed" and "END LiteSpeed" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule Litespeed>
+	SetEnv noabort 1
+</IfModule>
+# END LiteSpeed
