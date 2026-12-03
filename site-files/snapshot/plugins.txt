@@ -1,0 +1,18 @@
+name	status	version	update
+all-in-one-wp-migration	active	7.113	available
+all-in-one-seo-pack	active	5.0.6.1	none
+beepmate	active	1.1.6	none
+elementor	active	4.4.2	none
+elementskit-lite	active	4.2.0	available
+duracelltomi-google-tag-manager	active	2.1.1	none
+litespeed-cache	active	7.9.4	none
+pro-elements	active	4.2.3	none
+google-site-kit	active	1.192.0	available
+instagram-feed	active	6.17.1	none
+timeline-widget-addon-for-elementor	active	1.7.4	none
+wp-reviews-plugin-for-google	active	15.0	available
+autortist-whatsapp-mail	must-use		
+autortist-enquiry-phone	must-use		
+hostinger-preview-domain	must-use	1.4.0	
+hostinger-auto-updates	must-use	1.0.10	
+plugin-change-log	must-use		
